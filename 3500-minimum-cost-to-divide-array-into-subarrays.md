@@ -1,21 +1,25 @@
-# LeetCode 3500 — Minimum Cost to Divide Array Into Subarrays
+# LeetCode 3500 - Minimum Cost to Divide Array Into Subarrays
 
 **Difficulty:** Hard  
 **Topics:** Dynamic Programming, Prefix Sum, Mathematical Transformation
+
+---
 
 ## 1. Problem Understanding
 
 Given two arrays `nums` and `cost`, and an integer `k`, divide the arrays into contiguous, non-empty subarrays such that the total cost is minimized.
 
-The cost of a subarray is:
+The cost of the `i-th` subarray `[l, r)` is:
 
-\[
-(\text{Prefix Sum of nums} + k \times i)
-\times
-(\text{Sum of cost in the subarray})
-\]
+```text
+(P[r] + k * i) * (C[r] - C[l])
+```
 
-Where `i` is the 1-based index of the subarray.
+Where:
+
+- `P[r]` is the prefix sum of `nums` up to index `r - 1`.
+- `C[r] - C[l]` is the sum of `cost` in the current subarray.
+- `i` is the 1-based index of the subarray.
 
 ### Example
 
@@ -31,12 +35,12 @@ The objective is to find the partition that produces the minimum total cost.
 
 ## 2. Building Prefix Sums
 
-Repeatedly calculating the sum of subarrays would be inefficient.
+Repeatedly calculating subarray sums would be inefficient.
 
 We can use two prefix sum arrays:
 
-- `P[]` — prefix sum of `nums`.
-- `C[]` — prefix sum of `cost`.
+- `P[]` - prefix sum of `nums`.
+- `C[]` - prefix sum of `cost`.
 
 For the example:
 
@@ -49,21 +53,21 @@ For any subarray `[l, r)`:
 
 **Sum of cost:**
 
-\[
-C[r]-C[l]
-\]
+```text
+C[r] - C[l]
+```
 
 **Prefix sum of nums:**
 
-\[
+```text
 P[r]
-\]
+```
 
 Therefore, the cost of the current subarray becomes:
 
-\[
-\boxed{(P[r]+ki)(C[r]-C[l])}
-\]
+```text
+(P[r] + k * i) * (C[r] - C[l])
+```
 
 Here, `r` is exclusive and `i` is the 1-based subarray number.
 
@@ -73,38 +77,39 @@ Here, `r` is exclusive and `i` is the 1-based subarray number.
 
 Expand the multiplication:
 
-\[
-(P[r]+ki)(C[r]-C[l])
-\]
+```text
+(P[r] + k * i) * (C[r] - C[l])
 
-\[
-=P[r](C[r]-C[l])
-+ki(C[r]-C[l])
-\]
+= P[r] * (C[r] - C[l])
+  + k * i * (C[r] - C[l])
+```
 
 The first contribution is straightforward. The challenge is the second contribution because it depends on the subarray number `i`.
 
 ### Understanding the index-dependent contribution
 
-Suppose we divide the array into three subarrays whose respective `cost` sums are A, B and C.
+Suppose we divide the array into three subarrays whose respective `cost` sums are `A`, `B`, and `C`.
 
 The original index-dependent contribution is:
 
-\[
-kA+2kB+3kC
-\]
+```text
+k * A + 2 * k * B + 3 * k * C
+```
 
 Expand the coefficients:
 
-\[
-=kA+kB+kB+kC+kC+kC
-\]
+```text
+= k * A + k * B + k * B
+  + k * C + k * C + k * C
+```
 
 Rearrange the terms:
 
-\[
-=k(A+B+C)+k(B+C)+kC
-\]
+```text
+= k * (A + B + C)
+  + k * (B + C)
+  + k * C
+```
 
 Both expressions are mathematically equivalent.
 
@@ -112,21 +117,24 @@ Both expressions are mathematically equivalent.
 
 Consider:
 
-\[
-A=10,\quad B=6,\quad C=4,\quad k=1
-\]
+```text
+A = 10
+B = 6
+C = 4
+k = 1
+```
 
 Original calculation:
 
-\[
-10+2(6)+3(4)=34
-\]
+```text
+10 + 2 * 6 + 3 * 4 = 34
+```
 
 Rearranged calculation:
 
-\[
-(10+6+4)+(6+4)+4=34
-\]
+```text
+(10 + 6 + 4) + (6 + 4) + 4 = 34
+```
 
 Notice that:
 
@@ -136,9 +144,9 @@ Notice that:
 
 Therefore, whenever a new subarray starts at index `l`, its index-dependent contribution can be represented as:
 
-\[
-\boxed{k(C[n]-C[l])}
-\]
+```text
+k * (C[n] - C[l])
+```
 
 This is the key transformation.
 
@@ -152,50 +160,50 @@ This removes the need to explicitly track the subarray number in another DP dime
 
 Define:
 
-\[
-dp[r]=\text{minimum transformed cost to cover the first }r\text{ elements}
-\]
+```text
+dp[r] = minimum transformed cost to cover the first r elements
+```
 
 Suppose the current subarray starts at `l` and ends at `r` (exclusive).
 
-There are two contributions:
+There are two contributions.
 
-**1. Normal contribution of the current subarray:**
+**1. Contribution from the current subarray:**
 
-\[
-P[r](C[r]-C[l])
-\]
+```text
+P[r] * (C[r] - C[l])
+```
 
 **2. Index-dependent contribution:**
 
-\[
-k(C[n]-C[l])
-\]
+```text
+k * (C[n] - C[l])
+```
 
 Add these to the previous DP state:
 
-\[
+```text
 dp[l]
-\]
+```
 
 Therefore, the transition becomes:
 
-\[
-\boxed{
-dp[r]=\min\left(
-dp[r],
-dp[l]+P[r](C[r]-C[l])+k(C[n]-C[l])
-\right)
-}
-\]
+```text
+dp[r] = min(
+    dp[r],
+    dp[l]
+    + P[r] * (C[r] - C[l])
+    + k * (C[n] - C[l])
+)
+```
 
 ### Base Case
 
 Initially, no elements have been processed:
 
-\[
-dp[0]=0
-\]
+```text
+dp[0] = 0
+```
 
 All other DP states are initialized to infinity.
 
@@ -234,27 +242,32 @@ dp = [0, INF, INF, INF]
 
 Calculate the index-dependent contribution:
 
-\[
-k(C[n]-C[l])=1(16-0)=16
-\]
+```text
+k * (C[n] - C[l])
+= 1 * (16 - 0)
+= 16
+```
 
 For `r = 1`:
 
-\[
-dp[1]=0+3(4-0)+16=28
-\]
+```text
+dp[1] = 0 + 3 * (4 - 0) + 16
+      = 28
+```
 
 For `r = 2`:
 
-\[
-dp[2]=0+4(10-0)+16=56
-\]
+```text
+dp[2] = 0 + 4 * (10 - 0) + 16
+      = 56
+```
 
 For `r = 3`:
 
-\[
-dp[3]=0+8(16-0)+16=144
-\]
+```text
+dp[3] = 0 + 8 * (16 - 0) + 16
+      = 144
+```
 
 Current DP:
 
@@ -266,29 +279,27 @@ dp = [0, 28, 56, 144]
 
 Calculate the index-dependent contribution:
 
-\[
-k(C[n]-C[l])=1(16-4)=12
-\]
+```text
+k * (C[n] - C[l])
+= 1 * (16 - 4)
+= 12
+```
 
 For `r = 2`:
 
-\[
-dp[2]=\min(56,28+4(10-4)+12)
-\]
-
-\[
-dp[2]=\min(56,64)=56
-\]
+```text
+dp[2] = min(56, 28 + 4 * (10 - 4) + 12)
+      = min(56, 64)
+      = 56
+```
 
 For `r = 3`:
 
-\[
-dp[3]=\min(144,28+8(16-4)+12)
-\]
-
-\[
-dp[3]=\min(144,136)=136
-\]
+```text
+dp[3] = min(144, 28 + 8 * (16 - 4) + 12)
+      = min(144, 136)
+      = 136
+```
 
 Current DP:
 
@@ -300,19 +311,19 @@ dp = [0, 28, 56, 136]
 
 Calculate the index-dependent contribution:
 
-\[
-k(C[n]-C[l])=1(16-10)=6
-\]
+```text
+k * (C[n] - C[l])
+= 1 * (16 - 10)
+= 6
+```
 
 For `r = 3`:
 
-\[
-dp[3]=\min(136,56+8(16-10)+6)
-\]
-
-\[
-dp[3]=\min(136,110)=110
-\]
+```text
+dp[3] = min(136, 56 + 8 * (16 - 10) + 6)
+      = min(136, 110)
+      = 110
+```
 
 Final DP:
 
@@ -320,11 +331,11 @@ Final DP:
 dp = [0, 28, 56, 110]
 ```
 
-Therefore:
+Therefore, the minimum cost is:
 
-\[
-\boxed{\text{Minimum Cost}=110}
-\]
+```text
+Minimum Cost = 110
+```
 
 The optimal partition is:
 
@@ -334,17 +345,13 @@ The optimal partition is:
 
 Its original cost is:
 
-\[
-(4+1)(4+6)+(8+2)(6)
-\]
+```text
+(4 + 1) * (4 + 6) + (8 + 2) * 6
 
-\[
-=5(10)+10(6)
-\]
+= 5 * 10 + 10 * 6
 
-\[
-=\boxed{110}
-\]
+= 110
+```
 
 ---
 
@@ -372,18 +379,17 @@ public:
 
         // Try every possible starting index
         for (int l = 0; l < n; l++) {
-
-            // Contribution depending on the current partition start
             long long penalty = k * (C[n] - C[l]);
 
             // Try every possible ending index (exclusive)
             for (int r = l + 1; r <= n; r++) {
-
                 long long current =
                     P[r] * (C[r] - C[l]);
 
-                dp[r] = min(dp[r],
-                    dp[l] + current + penalty);
+                dp[r] = min(
+                    dp[r],
+                    dp[l] + current + penalty
+                );
             }
         }
 
@@ -399,8 +405,8 @@ public:
 | Operation | Complexity |
 |---|---|
 | Building prefix sums | O(n) |
-| DP transitions | O(n²) |
-| Total time | **O(n²)** |
+| DP transitions | O(n^2) |
+| Total time | **O(n^2)** |
 | Auxiliary space | **O(n)** |
 
 We use `long long` because prefix sums and multiplication can exceed the range of a 32-bit integer.
@@ -417,13 +423,13 @@ We use `long long` because prefix sums and multiplication can exceed the range o
 
 ### Core Formula to Remember
 
-\[
-\boxed{
-dp[r]=\min\left(
-dp[r],
-dp[l]+P[r](C[r]-C[l])+k(C[n]-C[l])
-\right)
-}
-\]
+```text
+dp[r] = min(
+    dp[r],
+    dp[l]
+    + P[r] * (C[r] - C[l])
+    + k * (C[n] - C[l])
+)
+```
 
 **Main learning:** A mathematical transformation can sometimes eliminate an entire DP dimension and make a seemingly more complicated problem solvable with simpler state transitions.
