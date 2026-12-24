@@ -16,6 +16,8 @@ There are `n` bulbs initially switched OFF.
 
 Return the number of bulbs that remain ON.
 
+---
+
 ## 1. Brute Force Approach
 
 Simulate every round and toggle the corresponding bulbs.
@@ -46,6 +48,8 @@ public:
 - **Time Complexity:** O(n log n)
 - **Space Complexity:** O(n)
 
+---
+
 ## 2. Mathematical Observation
 
 Instead of simulating every round, determine how many times each bulb is toggled.
@@ -61,27 +65,31 @@ Since every bulb starts OFF:
 - Even number of toggles → OFF
 - Odd number of toggles → ON
 
+---
+
 ## 3. Understanding Divisors
 
-Consider bulb 12.
+### Example 1: Bulb 12
 
 Divisors of 12:
 
-1, 2, 3, 4, 6, 12
+`1, 2, 3, 4, 6, 12`
 
 Total divisors = 6 (even)
 
 Therefore, bulb 12 remains OFF.
 
-Consider bulb 9.
+### Example 2: Bulb 9
 
 Divisors of 9:
 
-1, 3, 9
+`1, 3, 9`
 
 Total divisors = 3 (odd)
 
 Therefore, bulb 9 remains ON.
+
+---
 
 ## 4. Why Perfect Squares Have Odd Divisors
 
@@ -107,35 +115,41 @@ Here, 4 is paired with itself.
 
 Unique divisors:
 
-1, 2, 4, 8, 16
+`1, 2, 4, 8, 16`
 
 Total divisors = 5 (odd).
 
-**Mathematical derivation:**
+### Mathematical Derivation
 
-For every divisor `d` of `n`, there exists a paired divisor:
+For every divisor $d$ of $n$, there exists a paired divisor:
 
-\[
+$$
 \frac{n}{d}
-\]
+$$
 
 Both divisors are identical when:
 
-\[
-d=\frac{n}{d}
-\]
+$$
+d = \frac{n}{d}
+$$
 
-\[
-d^2=n
-\]
+Multiplying both sides by $d$:
 
-\[
-d=\sqrt{n}
-\]
+$$
+d^2 = n
+$$
 
-This happens only when `n` is a perfect square.
+Taking the square root:
+
+$$
+d = \sqrt{n}
+$$
+
+This happens only when $n$ is a perfect square.
 
 Therefore, only perfect squares have an odd number of divisors.
+
+---
 
 ## 5. Mathematical Pattern
 
@@ -154,39 +168,43 @@ Therefore, only perfect squares have an odd number of divisors.
 
 Only bulbs at perfect square positions remain ON.
 
+---
+
 ## 6. Deriving the Formula
 
 Perfect squares follow the pattern:
 
-\[
-1^2,2^2,3^2,4^2,\ldots,k^2
-\]
+$$
+1^2,\ 2^2,\ 3^2,\ 4^2,\ \ldots,\ k^2
+$$
 
 The largest perfect square must satisfy:
 
-\[
-k^2\leq n
-\]
+$$
+k^2 \leq n
+$$
 
-Taking the square root:
+Taking the square root of both sides:
 
-\[
-k\leq\sqrt{n}
-\]
+$$
+k \leq \sqrt{n}
+$$
 
-Since `k` must be an integer:
+Since $k$ must be an integer:
 
-\[
-\boxed{k=\lfloor\sqrt{n}\rfloor}
-\]
+$$
+\boxed{k = \lfloor \sqrt{n} \rfloor}
+$$
 
 Therefore, the total number of bulbs remaining ON is:
 
 **Answer = floor(sqrt(n))**
 
+---
+
 ## 7. Dry Run
 
-Input:
+### Input
 
 ```text
 n = 10
@@ -198,19 +216,25 @@ Perfect squares less than or equal to 10:
 1, 4, 9
 ```
 
-\[
-\sqrt{10}=3.162...
-\]
+Calculate the square root:
 
-\[
-\lfloor3.162...\rfloor=3
-\]
+$$
+\sqrt{10} = 3.162...
+$$
 
-Output:
+Apply the floor function:
+
+$$
+\lfloor 3.162... \rfloor = 3
+$$
+
+### Output
 
 ```text
 3
 ```
+
+---
 
 ## 8. Optimal C++ Solution
 
@@ -229,10 +253,16 @@ public:
 - `floor()` removes the fractional part.
 - The result equals the number of perfect squares up to `n`.
 
+---
+
 ## 9. Complexity Analysis
 
-- **Time Complexity:** O(1)
-- **Space Complexity:** O(1)
+| Approach | Time Complexity | Space Complexity |
+|----------|-----------------|------------------|
+| Brute Force | O(n log n) | O(n) |
+| Mathematical | O(1) | O(1) |
+
+---
 
 ## 10. Key Takeaways
 
@@ -241,6 +271,8 @@ public:
 - Perfect squares have an odd number of divisors.
 - Only perfect square bulbs remain ON.
 - The number of perfect squares up to n is floor(sqrt(n)).
+
+---
 
 ## 11. Revision Notes
 
@@ -252,3 +284,7 @@ Whenever a problem involves:
 - Perfect squares
 
 Think about mathematical optimization before brute force.
+
+### Core Concept
+
+**Perfect squares have an odd number of divisors because one divisor is paired with itself.**
