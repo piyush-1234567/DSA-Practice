@@ -3,7 +3,7 @@
 - **Difficulty:** Easy
 - **Topic:** Mathematics, Number Theory
 - **Pattern:** Divisor Pair Enumeration
-- **LeetCode:** https://leetcode.com/problems/perfect-number/
+- **LeetCode:** [507. Perfect Number](https://leetcode.com/problems/perfect-number/)
 
 ## 1. Problem Statement
 
@@ -34,7 +34,7 @@ Sum = 1 + 2 + 4 + 7 + 14 = 28
 
 ```text
 Proper divisors: 1
-Sum = 1 ≠ 7
+Sum = 1 != 7
 ```
 
 ---
@@ -100,7 +100,7 @@ For example, consider `num = 28`:
 
 Once we cross the square root of the number, divisor pairs start repeating.
 
-Therefore, we only need to iterate up to `√num`.
+Therefore, we only need to iterate up to the square root of `num`.
 
 ---
 
@@ -110,23 +110,17 @@ Suppose `i` is a divisor of `num`.
 
 Then:
 
-\[
+$$
 num = i \times j
-\]
+$$
 
 Rearranging:
 
-\[
+$$
 j = \frac{num}{i}
-\]
+$$
 
-Therefore, whenever:
-
-```cpp
-num % i == 0
-```
-
-We have two divisors:
+Therefore, whenever `num % i == 0`, we have two divisors:
 
 - `i`
 - `num / i`
@@ -135,27 +129,27 @@ We have two divisors:
 
 For any divisor pair:
 
-\[
+$$
 i \times j = num
-\]
+$$
 
 Assuming:
 
-\[
+$$
 i \leq j
-\]
+$$
 
 Then:
 
-\[
+$$
 i^2 \leq num
-\]
+$$
 
 Taking the square root:
 
-\[
+$$
 i \leq \sqrt{num}
-\]
+$$
 
 Therefore, the loop condition becomes:
 
@@ -173,9 +167,9 @@ When `num` is a perfect square, both divisors can be equal.
 
 For example:
 
-\[
+$$
 36 = 6 \times 6
-\]
+$$
 
 When `i = 6`:
 
@@ -224,7 +218,7 @@ if(num == 1) {
 
 1. If `num == 1`, return `false`.
 2. Initialize `sum = 1`.
-3. Iterate from `i = 2` while `i * i <= num`.
+3. Iterate from `2` while `i * i <= num`.
 4. Check whether `i` divides `num`.
 5. If it does:
    - Add `i` to `sum`.
@@ -243,7 +237,7 @@ Initially:
 sum = 1
 ```
 
-| i | i*i <= 28 | Divisor? | Paired Divisor | Sum |
+| i | i * i <= 28 | Divisor? | Paired Divisor | Sum |
 |---|---|---|---|---|
 | 2 | Yes | Yes | 14 | 17 |
 | 3 | Yes | No | — | 17 |
@@ -327,7 +321,7 @@ We use a constant number of variables.
 
 ## 12. Key Takeaways
 
-- Divisors always occur in pairs.
+- Divisors occur in pairs.
 - The paired divisor can be calculated using `num / i`.
 - Iterating up to the square root reduces time complexity.
 - Avoid double-counting divisors for perfect squares.
